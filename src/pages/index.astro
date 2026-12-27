@@ -23,7 +23,7 @@ const jsonLd = {
   publisher: { '@type': 'Organization', name: 'indie', url: siteUrl },
   potentialAction: {
     '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: `${siteUrl}/buscar?q={search_term_string}` },
+    target: { '@type': 'EntryPoint', urlTemplate: `${siteUrl}/buscar/?q={search_term_string}` },
     'query-input': 'required name=search_term_string',
   },
   blog: {
