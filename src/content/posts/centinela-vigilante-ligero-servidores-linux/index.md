@@ -1,9 +1,10 @@
 ---
 title: "Centinela: construyendo un vigilante ligero para servidores Linux"
-description: "Estoy construyendo Centinela, una herramienta de vigilancia técnica ligera para servidores Linux. Explico qué hace, qué no hace y qué tipo de revisión técnica busco antes de abrir pruebas externas."
+description: "Estoy construyendo Centinela, una herramienta ligera para vigilar servidores Linux. Qué hace, qué no hace y qué revisión técnica busco."
 pubDate: "2026-12-29"
 tags: ["linux", "self-hosting", "seguridad", "monitorizacion", "nginx", "centinela"]
 image: "/og-centinela.png"
+image_alt: "Tarjeta del artículo Centinela: construyendo un vigilante ligero para servidores Linux."
 categoria: "linux"
 draft: false
 ---
@@ -135,6 +136,12 @@ Centinela explora otra aproximación: una supervisión ligera, comprensible y or
 No sé todavía hasta dónde merece la pena llevarlo. Quizá algunas funciones deban simplificarse, otras desaparezcan y otras evolucionen. También puede que descubra que determinadas decisiones arquitectónicas no son adecuadas para instalaciones externas. Eso forma parte del propósito de esta fase.
 
 ## Contacto
+
+<div style="margin:1.8rem 0;padding:1.2rem 1.4rem;border:1px solid #99f6e4;border-radius:14px;background:#f0fdfa">
+<p style="margin:0 0 .45rem;font-weight:700;color:#0f766e">¿Quieres revisar Centinela?</p>
+<p style="margin:0 0 .8rem;color:#134e4a">Si administras servidores Linux o trabajas en seguridad defensiva, cuéntame brevemente tu experiencia y qué tipo de revisión puedes aportar. La primera fase es voluntaria, sin acceso a producción y con alcance acordado.</p>
+<p style="margin:0"><a href="https://indie.pruebapublica.com/contacto/" style="display:inline-block;background:#0d9488;color:#fff;text-decoration:none;font-weight:700;padding:.55rem .9rem;border-radius:999px">Escribir a indie →</a></p>
+</div>
 
 Si administras servidores Linux, trabajas con infraestructura web o tienes experiencia en ciberseguridad defensiva y te apetece examinar una herramienta en desarrollo, puedes escribirme a través del [formulario de contacto de indie](https://indie.pruebapublica.com/contacto/).
 
