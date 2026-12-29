@@ -20,4 +20,18 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const en = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    pubDate: z.coerce.date(),
+    source: z.string(),
+    image: z.string().optional(),
+    image_alt: z.string().optional(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, en };

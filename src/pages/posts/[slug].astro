@@ -19,6 +19,20 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const enEquivalentes: Record<string, string> = {
+  'que-significa-indie-en-linux': 'what-does-indie-mean-in-linux',
+  'como-evaluar-herramienta-indie-6-filtros': 'six-filters-for-recommending-indie-software',
+  'mantener-observatorio-indie-vps-4gb': 'running-an-indie-observatory-on-a-4gb-vps',
+  'centinela-vigilante-ligero-servidores-linux': 'centinela-lightweight-watchman-for-linux-servers',
+};
+const enSlug = enEquivalentes[post.slug];
+const alternates = enSlug
+  ? [
+      { hreflang: 'es', href: `/posts/${post.slug}/` },
+      { hreflang: 'en', href: `/en/${enSlug}/` },
+    ]
+  : [];
+
 const { Content } = await post.render();
 const lectura = post.body ? readingTimeLabel(post.body) : '';
 const todos = (await getCollection('posts')).filter((p) => !p.data.draft).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -189,6 +203,7 @@ const faqLd = faq.length
   description={post.data.description}
   image={post.data.image}
   imageAlt={post.data.image_alt}
+  alternates={alternates}
   type="article"
   url={postUrl}
   wide

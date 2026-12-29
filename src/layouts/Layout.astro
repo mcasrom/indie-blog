@@ -10,6 +10,8 @@ interface Props {
   image?: string;
   imageAlt?: string;
   type?: string;
+  lang?: 'es' | 'en';
+  alternates?: Array<{ hreflang: string; href: string }>;
   url?: string;
   wide?: boolean;
   noindex?: boolean;
@@ -20,6 +22,8 @@ const {
   image = '/og-indie.png',
   imageAlt = 'indie — Linux, self-hosting y software hecho a mano',
   type = 'website',
+  lang = 'es',
+  alternates = [],
   url = 'https://indie.pruebapublica.com/',
   wide = false,
   noindex = false,
@@ -33,9 +37,11 @@ const fullUrl = url.startsWith('http') ? url : siteUrl + url;
 // Páginas internas (admin): no indexar. OJO: robots.txt NO debe bloquear
 // /admin/, o Google no podría rastrear y leer este noindex (seguiría indexada).
 const noindexPage = noindex || url.startsWith('/admin');
+const ogLocale = lang === 'en' ? 'en_US' : 'es_ES';
+const absUrl = (u: string) => (u.startsWith('http') ? u : siteUrl + u);
 ---
 <!DOCTYPE html>
-<html lang="es" class="light">
+<html lang={lang} class="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,7 +68,7 @@ const noindexPage = noindex || url.startsWith('/admin');
   <meta property="og:image:alt" content={imageAlt} />
   <meta property="og:url" content={fullUrl} />
   <meta property="og:type" content={type} />
-  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale" content={ogLocale} />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -72,6 +78,8 @@ const noindexPage = noindex || url.startsWith('/admin');
   <meta name="twitter:image:alt" content={imageAlt} />
 
   <link rel="canonical" href={fullUrl} />
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={absUrl(a.href)} />)}
+  {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={absUrl(alternates.find((a) => a.hreflang === "es")?.href || "/")} />}
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="alternate" type="application/rss+xml" title="indie — RSS" href="/rss.xml" />
   <slot name="head" />
